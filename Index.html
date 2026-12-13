@@ -1,0 +1,1283 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexusWA — Virtual WhatsApp Number Marketplace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4EDEA3',
+        'on-primary': '#003824',
+        'primary-container': '#10B981',
+        'on-primary-container': '#002113',
+        'secondary': '#4CD7F6',
+        'on-secondary': '#003640',
+        'secondary-container': '#03B5D3',
+        'on-secondary-container': '#001F26',
+        'tertiary': '#D0BCFF',
+        'on-tertiary': '#3C0091',
+        'tertiary-container': '#8B5CF6',
+        'on-tertiary-container': '#0F0F0F',
+        'success': '#26C289',
+        'on-success': '#002113',
+        'warning': '#F59E0B',
+        'on-warning': '#1F1300',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0A0E16',
+        'on-background': '#DFE2EE',
+        'surface': '#0F131C',
+        'surface-dim': '#0A0E16',
+        'surface-bright': '#262A33',
+        'surface-container-lowest': '#0A0E16',
+        'surface-container-low': '#141821',
+        'surface-container': '#1C2028',
+        'surface-container-high': '#262A33',
+        'surface-container-highest': '#31353E',
+        'on-surface': '#DFE2EE',
+        'surface-variant': '#26332C',
+        'on-surface-variant': '#A8ABB6',
+        'outline': '#86948A',
+        'outline-variant': '#2C3039',
+        'inverse-surface': '#DFE2EE',
+        'inverse-on-surface': '#181C24',
+        'inverse-primary': '#006C49',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '22px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-flip': '280ms',
+        'batch-cascade': '320ms',
+        'surface-enter': '260ms',
+      },
+    },
+  },
+};
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes meshFloat {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(12px, -16px, 0) scale(1.06); }
+    }
+    @keyframes slotFlip {
+      0% { opacity: 0; transform: translateY(10px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes shimmerSweep {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    @keyframes scanBeam {
+      0%, 100% { transform: translateY(0); opacity: 0.4; }
+      50% { transform: translateY(148px); opacity: 0.9; }
+    }
+    .ambient-orb { animation: meshFloat 9s ease-in-out infinite; }
+    .slot-animate { animation: slotFlip 280ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .scan-beam { animation: scanBeam 2.8s ease-in-out infinite; }
+    .skeleton-shimmer {
+      background: linear-gradient(90deg, #1C2028 25%, #262A33 50%, #1C2028 75%);
+      background-size: 200% 100%;
+      animation: shimmerSweep 1.2s infinite linear;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary/30 selection:text-primary">
+
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden">
+    <div class="ambient-orb absolute -top-24 -left-20 w-72 h-72 rounded-full bg-primary/15 blur-3xl"></div>
+    <div class="ambient-orb absolute top-1/3 -right-24 w-72 h-72 rounded-full bg-secondary/10 blur-3xl" style="animation-delay: -3s;"></div>
+    <div class="ambient-orb absolute -bottom-24 left-1/4 w-72 h-72 rounded-full bg-tertiary/15 blur-3xl" style="animation-delay: -6s;"></div>
+  </div>
+
+  <!-- VIEW 1: AUTHENTICATION GATE -->
+  <div id="auth-view" class="relative z-10 min-h-screen w-full max-w-md mx-auto flex flex-col justify-between px-gutter-lg pt-gutter-xl pb-24">
+    <header class="flex flex-col items-center text-center gap-gutter-sm pt-gutter-lg">
+      <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-surface-container/80 backdrop-blur-xl border border-outline-variant">
+        <span class="w-2.5 h-2.5 rounded-full bg-primary animate-pulse" aria-hidden="true"></span>
+        <span class="font-label text-label-sm text-primary uppercase tracking-wider">Realtime DB Connected</span>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm mt-gutter-sm">
+        <div class="w-11 h-11 rounded-md bg-surface-container-high border border-primary/40 flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">hub</span>
+        </div>
+        <h1 class="font-headline text-display-lg-mobile text-on-background tracking-tight">NexusWA</h1>
+      </div>
+
+      <p class="text-body-md text-on-surface-variant max-w-xs text-pretty">
+        Instant virtual WhatsApp numbers with zero-wait batch claiming.
+      </p>
+    </header>
+
+    <main class="my-gutter-xl">
+      <section class="rounded-xl bg-surface-container/85 backdrop-blur-xl border border-outline-variant p-gutter-lg flex flex-col gap-gutter-lg">
+        <div role="tablist" aria-label="Authentication mode" class="grid grid-cols-2 gap-gutter-xs p-gutter-xs rounded-md bg-surface-container-low border border-outline-variant">
+          <button role="tab" id="tab-signin" aria-selected="true" aria-controls="panel-signin" onclick="switchAuthTab('signin')" class="py-gutter-sm px-gutter-md rounded-sm bg-surface-container-high text-primary font-label text-label-lg transition-colors duration-state-change">
+            <span>Sign In</span>
+          </button>
+          <button role="tab" id="tab-register" aria-selected="false" aria-controls="panel-register" onclick="switchAuthTab('register')" class="py-gutter-sm px-gutter-md rounded-sm text-on-surface-variant font-label text-label-lg transition-colors duration-state-change hover:text-on-surface">
+            <span>Create Account</span>
+          </button>
+        </div>
+
+        <!-- Sign In Form -->
+        <form id="panel-signin" role="tabpanel" aria-labelledby="tab-signin" onsubmit="handleSignIn(event)" class="flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-on-surface">Email Address</span>
+            <div class="relative flex items-center">
+              <span class="absolute left-gutter-md text-on-surface-variant pointer-events-none" aria-hidden="true">
+                <span class="material-symbols-outlined text-title-lg">mail</span>
+              </span>
+              <input id="login-email" type="email" required placeholder="you@nexuswa.io" inputmode="email" class="w-full rounded-md bg-surface-container-low border border-outline-variant pl-10 pr-gutter-md py-gutter-md text-body-lg text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </div>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-on-surface">Password</span>
+            <div class="relative flex items-center">
+              <span class="absolute left-gutter-md text-on-surface-variant pointer-events-none" aria-hidden="true">
+                <span class="material-symbols-outlined text-title-lg">lock</span>
+              </span>
+              <input id="login-password" type="password" required placeholder="Enter your password" class="w-full rounded-md bg-surface-container-low border border-outline-variant pl-10 pr-10 py-gutter-md text-body-lg text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <button type="button" onclick="togglePassword('login-password', this)" aria-label="Toggle password visibility" class="absolute right-gutter-md text-on-surface-variant hover:text-on-surface">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <div class="flex items-center justify-between py-gutter-xs">
+            <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+              <input id="remember-me" type="checkbox" checked class="sr-only peer">
+              <span class="w-10 h-6 rounded-full bg-surface-container-highest border border-outline-variant peer-checked:bg-primary/25 peer-checked:border-primary relative transition-colors duration-state-change">
+                <span class="absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-on-surface-variant peer-checked:bg-primary transition-transform duration-state-change"></span>
+              </span>
+              <span class="font-body text-body-md text-on-surface-variant">Stay Logged In</span>
+            </label>
+            <span class="font-label text-label-sm text-secondary">Password Required After Logout</span>
+          </div>
+
+          <p id="signin-feedback" class="hidden text-body-md text-error" role="alert"></p>
+
+          <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-primary text-on-primary font-label text-label-lg transition-transform duration-state-change hover:bg-primary-container active:scale-95">
+            <span>Sign In</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </button>
+        </form>
+
+        <!-- Create Account Form -->
+        <form id="panel-register" role="tabpanel" aria-labelledby="tab-register" onsubmit="handleRegister(event)" class="hidden flex-col gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-on-surface">Full Name</span>
+            <input id="reg-name" type="text" required placeholder="Aarav Mehta" class="w-full rounded-md bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-md text-body-lg text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-on-surface">Email Address</span>
+            <input id="reg-email" type="email" required placeholder="you@nexuswa.io" inputmode="email" class="w-full rounded-md bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-md text-body-lg text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </label>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-on-surface">Password</span>
+              <input id="reg-password" type="password" required minlength="6" placeholder="Min 6 chars" class="w-full rounded-md bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-md text-body-lg text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-on-surface">Confirm</span>
+              <input id="reg-confirm" type="password" required minlength="6" placeholder="Repeat" class="w-full rounded-md bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-md text-body-lg text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </label>
+          </div>
+
+          <p id="register-feedback" class="hidden text-body-md text-error" role="alert"></p>
+
+          <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-primary text-on-primary font-label text-label-lg transition-transform duration-state-change hover:bg-primary-container active:scale-95">
+            <span>Create Account</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="flex flex-col items-center gap-gutter-sm text-center">
+      <p class="text-body-md text-on-surface-variant">
+        NexusWA Marketplace • Project: imran-e1237
+      </p>
+    </footer>
+  </div>
+
+  <!-- VIEW 2: MAIN APP SHELL -->
+  <div id="app-shell" class="hidden relative z-10 min-h-screen w-full max-w-md mx-auto flex flex-col pb-24">
+    <header class="sticky top-0 z-30 bg-surface/85 backdrop-blur-xl border-b border-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-md bg-surface-container-high border border-primary/40 flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">hub</span>
+        </div>
+        <div class="flex items-center gap-gutter-xs">
+          <span class="font-headline text-title-lg text-on-background">NexusWA</span>
+          <span class="w-2 h-2 rounded-full bg-primary animate-pulse" aria-label="Online"></span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <div class="inline-flex items-center gap-gutter-xs pl-gutter-md pr-gutter-xs py-gutter-xs rounded-full bg-surface-container border border-outline-variant">
+          <span id="wallet-balance" class="font-mono text-mono-sm text-primary tabular-nums">₹0.00</span>
+          <button type="button" onclick="switchMainTab('funds')" aria-label="Add funds" class="w-7 h-7 rounded-full bg-primary text-on-primary inline-flex items-center justify-center hover:bg-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+          </button>
+        </div>
+
+        <button type="button" onclick="toggleProfileMenu()" aria-label="Open user profile menu" class="w-9 h-9 rounded-full bg-surface-container-high border border-secondary/50 text-secondary font-headline text-label-lg flex items-center justify-center">
+          <span id="header-initials">NX</span>
+        </button>
+      </div>
+    </header>
+
+    <div id="profile-menu" class="hidden absolute top-16 right-gutter-lg z-40 w-72 rounded-lg bg-surface-container/95 backdrop-blur-xl border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-start justify-between gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-xs">
+          <span id="menu-user-name" class="font-headline text-title-md text-on-surface">Nexus User</span>
+          <span id="menu-user-email" class="font-body text-body-md text-on-surface-variant">user@nexuswa.io</span>
+          <span id="menu-user-uid" class="font-mono text-mono-sm text-outline">ID: -</span>
+        </div>
+        <span id="menu-user-status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-variant border border-primary/40 text-primary font-label text-label-sm">Active</span>
+      </div>
+      <div class="border-t border-outline-variant pt-gutter-sm flex items-center justify-between">
+        <button type="button" onclick="logoutToAuth()" class="inline-flex items-center gap-gutter-xs text-error font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span>Logout</span>
+        </button>
+        <button type="button" onclick="toggleProfileMenu()" class="text-label-sm text-on-surface-variant hover:text-on-surface">
+          <span>Close</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- TAB 1: NUMBERS -->
+    <main id="tab-panel-numbers" class="flex-1 px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+      <section class="flex items-center justify-between gap-gutter-sm">
+        <div>
+          <h2 id="pool-heading" class="font-headline text-headline-md text-on-background">Available Countries &amp; Rates</h2>
+          <p id="pool-subtitle" class="text-body-md text-on-surface-variant">Add wallet balance to unlock numbers</p>
+        </div>
+        <div class="flex items-center gap-gutter-xs">
+          <button type="button" onclick="forceInstantSync(true)" aria-label="Sync numbers now" class="p-1.5 rounded-full bg-surface-container border border-outline-variant text-secondary hover:border-secondary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">sync</span>
+          </button>
+          <span id="pool-count-badge" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container border border-outline-variant font-mono text-mono-sm text-secondary tabular-nums">
+            0 Countries
+          </span>
+        </div>
+      </section>
+
+      <section class="flex flex-col gap-gutter-sm">
+        <label class="relative flex items-center">
+          <span class="absolute left-gutter-md text-on-surface-variant pointer-events-none" aria-hidden="true">
+            <span class="material-symbols-outlined text-title-lg">search</span>
+          </span>
+          <input id="country-search" type="search" oninput="filterBySearch(this.value)" placeholder="Search country or dial code (e.g. USA, +44)" class="w-full rounded-md bg-surface-container-low border border-outline-variant pl-10 pr-gutter-md py-gutter-sm text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+        </label>
+
+        <div id="country-pills" class="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar py-gutter-xs" role="tablist" aria-label="Filter by country"></div>
+      </section>
+
+      <section class="grid grid-cols-2 gap-gutter-sm">
+        <button type="button" onclick="changeFirstNumber()" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-md rounded-md bg-surface-container border border-outline-variant text-secondary font-label text-label-sm transition-transform duration-state-change hover:bg-surface-container-high hover:border-secondary active:scale-95">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">swap_horiz</span>
+          <span id="btn-change-first-label">Change 1st Slot</span>
+        </button>
+
+        <button type="button" onclick="nextThreeNumbers()" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-md rounded-md bg-surface-container border border-primary/40 text-primary font-label text-label-sm transition-transform duration-state-change hover:bg-surface-container-high hover:border-primary active:scale-95">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">shuffle</span>
+          <span id="btn-next-three-label">Next 3 Countries</span>
+        </button>
+      </section>
+
+      <section id="slots-grid" class="grid grid-cols-1 gap-gutter-md" aria-live="polite"></section>
+    </main>
+
+    <!-- TAB 2: ADD FUNDS -->
+    <main id="tab-panel-funds" class="hidden flex-1 px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+      <section class="flex items-center justify-between">
+        <div>
+          <h2 class="font-headline text-headline-md text-on-background">Add Funds</h2>
+          <p id="min-deposit-note" class="text-body-md text-on-surface-variant">Min deposit: ₹100 • Scan live QR &amp; submit UTR</p>
+        </div>
+        <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-container border border-secondary/40 font-label text-label-sm text-secondary">
+          Live QR Synced
+        </span>
+      </section>
+
+      <section class="rounded-lg bg-surface-container/90 backdrop-blur-xl border border-outline-variant p-gutter-lg flex flex-col items-center gap-gutter-md">
+        <div class="w-full flex items-center justify-between">
+          <span class="font-label text-label-lg text-on-surface">UPI Merchant QR</span>
+          <span id="live-upi-id" class="font-mono text-mono-sm text-on-surface-variant">nexuswa.pay@okaxis</span>
+        </div>
+
+        <div class="relative p-gutter-md rounded-lg bg-inverse-surface border border-primary/50">
+          <img id="live-qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=upi://pay?pa=nexuswa.pay@okaxis" alt="NexusWA live payment QR code" class="w-40 h-40 object-cover rounded-sm">
+          <div aria-hidden="true" class="scan-beam absolute left-gutter-md right-gutter-md top-gutter-md h-0.5 bg-primary/80"></div>
+        </div>
+
+        <button type="button" onclick="showAppToast('QR Code ready for payment')" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-md bg-surface-container border border-outline-variant text-secondary font-label text-label-lg hover:border-secondary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">qr_code_2</span>
+          <span>Live Admin QR</span>
+        </button>
+      </section>
+
+      <form onsubmit="submitPaymentProof(event)" class="rounded-lg bg-surface-container/90 backdrop-blur-xl border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="deposit-amount" class="font-label text-label-lg text-on-surface">Amount Paid (₹)</label>
+          <input id="deposit-amount" type="number" min="100" required value="100" class="w-full rounded-md bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-md font-mono text-mono-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none tabular-nums">
+          <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-xs">
+            <button type="button" onclick="setAmount(100)" class="py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface hover:border-primary">₹100</button>
+            <button type="button" onclick="setAmount(200)" class="py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface hover:border-primary">₹200</button>
+            <button type="button" onclick="setAmount(500)" class="py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface hover:border-primary">₹500</button>
+          </div>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-on-surface">UTR / Transaction Reference</span>
+          <input id="deposit-utr" type="text" required placeholder="e.g. 432918475612 or UPI ref" class="w-full rounded-md bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-md font-mono text-mono-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+        </label>
+
+        <button id="submit-proof-btn" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-primary text-on-primary font-label text-label-lg transition-transform duration-state-change hover:bg-primary-container active:scale-95">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified</span>
+          <span>Submit Payment Proof</span>
+        </button>
+      </form>
+
+      <section class="flex flex-col gap-gutter-sm">
+        <h3 class="font-headline text-title-md text-on-surface">Recent Deposit Requests</h3>
+        <div id="deposit-history" class="flex flex-col gap-gutter-sm"></div>
+      </section>
+    </main>
+
+    <!-- TAB 3: MY ORDERS -->
+    <main id="tab-panel-orders" class="hidden flex-1 px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+      <section class="flex items-center justify-between">
+        <div>
+          <h2 class="font-headline text-headline-md text-on-background">My Orders</h2>
+          <p class="text-body-md text-on-surface-variant">All claimed virtual WhatsApp numbers</p>
+        </div>
+        <span id="orders-count-badge" class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container border border-outline-variant font-mono text-mono-sm text-primary tabular-nums">0 Claimed</span>
+      </section>
+
+      <section id="orders-list" class="flex flex-col gap-gutter-md"></section>
+    </main>
+
+    <!-- TAB 4: PROFILE & SUPPORT -->
+    <main id="tab-panel-profile" class="hidden flex-1 px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+      <section class="rounded-lg bg-surface-container/90 backdrop-blur-xl border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-12 h-12 rounded-full bg-surface-container-high border border-secondary/50 text-secondary font-headline text-title-lg flex items-center justify-center">
+              <span id="profile-initials">NX</span>
+            </div>
+            <div class="flex flex-col">
+              <h2 id="profile-name" class="font-headline text-title-lg text-on-surface">Nexus User</h2>
+              <span id="profile-email" class="text-body-md text-on-surface-variant">user@nexuswa.io</span>
+              <span id="profile-uid" class="font-mono text-mono-sm text-outline">ID: -</span>
+            </div>
+          </div>
+          <span id="profile-status-badge" class="px-gutter-sm py-gutter-xs rounded-full bg-surface-variant border border-primary/40 text-primary font-label text-label-sm">Active</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+          <div class="rounded-md bg-surface-container-low p-gutter-md border border-outline-variant flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant">Numbers Claimed</span>
+            <span id="stat-claimed" class="font-mono text-mono-lg text-on-background tabular-nums">0</span>
+          </div>
+          <div class="rounded-md bg-surface-container-low p-gutter-md border border-outline-variant flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant">Current Wallet</span>
+            <span id="stat-wallet" class="font-mono text-mono-lg text-primary tabular-nums">₹0.00</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="flex flex-col gap-gutter-sm">
+        <a href="mailto:support@nexuswa.io" class="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex items-center justify-between hover:border-primary transition-colors duration-state-change">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">support_agent</span>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-on-surface">Priority Support Desk</span>
+              <span class="text-body-md text-on-surface-variant">support@nexuswa.io</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-on-surface-variant text-title-lg" aria-hidden="true">arrow_forward</span>
+        </a>
+
+        <button type="button" onclick="logoutToAuth()" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-error-container text-on-error-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span>Sign Out of NexusWA</span>
+        </button>
+      </section>
+    </main>
+
+    <!-- Sticky Bottom 4-Tab Navigation -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 px-gutter-md pb-gutter-md">
+      <div class="grid grid-cols-4 gap-gutter-xs p-gutter-xs rounded-lg bg-surface-container/95 backdrop-blur-xl border border-outline-variant">
+        <button id="nav-btn-numbers" type="button" onclick="switchMainTab('numbers')" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm rounded-md bg-surface-variant text-primary">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">sim_card</span>
+          <span class="font-label text-label-sm">Numbers</span>
+        </button>
+        <button id="nav-btn-funds" type="button" onclick="switchMainTab('funds')" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm rounded-md text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_balance_wallet</span>
+          <span class="font-label text-label-sm">Add Funds</span>
+        </button>
+        <button id="nav-btn-orders" type="button" onclick="switchMainTab('orders')" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm rounded-md text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">receipt_long</span>
+          <span class="font-label text-label-sm">My Orders</span>
+        </button>
+        <button id="nav-btn-profile" type="button" onclick="switchMainTab('profile')" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm rounded-md text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+          <span class="font-label text-label-sm">Profile</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Blocked Modal -->
+  <div id="blocked-modal" role="dialog" aria-modal="true" aria-labelledby="blocked-title" class="hidden fixed inset-0 z-50 bg-background/90 backdrop-blur-xl flex items-center justify-center p-gutter-lg">
+    <div class="w-full max-w-sm rounded-xl bg-surface-container border border-error/50 p-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+      <div class="w-14 h-14 rounded-full bg-error-container border border-error/40 flex items-center justify-center text-on-error-container">
+        <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">block</span>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="inline-flex self-center px-gutter-sm py-gutter-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm">Account Suspended</span>
+        <h2 id="blocked-title" class="font-headline text-headline-md text-on-surface">Access Restricted</h2>
+        <p class="text-body-md text-on-surface-variant text-pretty">
+          Your account has been suspended by the administrator. Please contact support for assistance.
+        </p>
+      </div>
+      <a href="mailto:support@nexuswa.io" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-error-container text-on-error-container font-label text-label-lg">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">support_agent</span>
+        <span>Contact Support</span>
+      </a>
+      <button type="button" onclick="logoutToAuth()" class="w-full py-gutter-sm text-label-lg text-on-surface-variant hover:text-on-surface">
+        <span>Sign Out</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Global Toast -->
+  <div id="global-toast" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-gutter-lg py-gutter-sm rounded-full bg-surface-container-high border border-primary/50 text-on-surface flex items-center gap-gutter-sm">
+    <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">check_circle</span>
+    <span id="global-toast-msg" class="font-label text-label-lg">Done</span>
+  </div>
+
+  <script>
+    const DB_URL = "https://imran-e1237-default-rtdb.firebaseio.com";
+    const SESSION_KEY = "nexuswa_session_imran_e1237";
+
+    const RealtimeDB = {
+      async get(path) {
+        const clean = path.replace(/^\/+|\/+$/g, "");
+        const res = await fetch(`${DB_URL}/${clean}.json?ts=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("DB GET error");
+        return await res.json();
+      },
+      async set(path, data) {
+        const clean = path.replace(/^\/+|\/+$/g, "");
+        const res = await fetch(`${DB_URL}/${clean}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        });
+        if (!res.ok) throw new Error("DB PUT error");
+        return await res.json();
+      },
+      async patch(path, data) {
+        const clean = path.replace(/^\/+|\/+$/g, "");
+        const res = await fetch(`${DB_URL}/${clean}.json`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        });
+        if (!res.ok) throw new Error("DB PATCH error");
+        return await res.json();
+      },
+      async push(path, data) {
+        const clean = path.replace(/^\/+|\/+$/g, "");
+        const res = await fetch(`${DB_URL}/${clean}.json`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        });
+        if (!res.ok) throw new Error("DB POST error");
+        return await res.json();
+      }
+    };
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function makeUidFromEmail(email) {
+      return "usr_" + btoa(email.trim().toLowerCase()).replace(/[^a-zA-Z0-9]/g, "").slice(0, 16);
+    }
+
+    let currentUser = null;
+    let walletBalance = 0;
+    let minDeposit = 100;
+    let currentBatch = [];
+    let claimedOrders = [];
+    let lastNumbersSignature = "";
+    let lastSettingsSignature = "";
+    let isSyncing = false;
+
+    const NumberPoolService = {
+      countries: [{ code: "ALL", label: "All Countries", dial: "" }],
+      records: [],
+      countrySummaries: [],
+      selectedCountry: "ALL",
+      searchQuery: "",
+      setFromDB(numbersObj) {
+        const list = [];
+        const countryMap = new Map();
+        const summaryMap = new Map();
+        countryMap.set("ALL", { code: "ALL", label: "All Countries", dial: "" });
+
+        if (numbersObj && typeof numbersObj === "object") {
+          Object.entries(numbersObj).forEach(([key, val]) => {
+            if (!val || val.available === false) return;
+            const code = String(val.code || "XX").toUpperCase();
+            const country = String(val.country || "Global");
+            const dial = String(val.dial || "");
+            const phone = String(val.phone || val.number || "").trim();
+            const price = Number(val.price || 0);
+            if (!phone) return;
+            list.push({ id: key, country, code, dial, number: phone, price });
+
+            if (!countryMap.has(code)) {
+              countryMap.set(code, { code, label: country, dial });
+            }
+
+            const sKey = `${code}__${country}__${dial}`;
+            if (!summaryMap.has(sKey)) {
+              summaryMap.set(sKey, {
+                id: sKey,
+                country,
+                code,
+                dial,
+                price,
+                count: 1
+              });
+            } else {
+              const existing = summaryMap.get(sKey);
+              existing.count += 1;
+              if (price > 0) existing.price = price;
+            }
+          });
+        }
+
+        this.records = list;
+        this.countries = Array.from(countryMap.values());
+        this.countrySummaries = Array.from(summaryMap.values());
+        if (!this.countries.some(c => c.code === this.selectedCountry)) {
+          this.selectedCountry = "ALL";
+        }
+        syncPoolHeaderUI();
+      },
+      getFiltered() {
+        return this.records.filter(item => {
+          const matchCountry = this.selectedCountry === "ALL" || item.code === this.selectedCountry;
+          const q = this.searchQuery.toLowerCase();
+          const matchQuery = !q || item.country.toLowerCase().includes(q) || item.dial.toLowerCase().includes(q) || item.code.toLowerCase().includes(q) || item.number.toLowerCase().includes(q);
+          return matchCountry && matchQuery;
+        });
+      },
+      getFilteredCountries() {
+        return this.countrySummaries.filter(c => {
+          const matchCountry = this.selectedCountry === "ALL" || c.code === this.selectedCountry;
+          const q = this.searchQuery.toLowerCase();
+          const matchQuery = !q || c.country.toLowerCase().includes(q) || c.dial.toLowerCase().includes(q) || c.code.toLowerCase().includes(q);
+          return matchCountry && matchQuery;
+        });
+      },
+      getBatch3(excludeIds = new Set()) {
+        if (walletBalance <= 0) {
+          const cList = this.getFilteredCountries();
+          if (cList.length === 0) return [];
+          const pool = cList.filter(item => !excludeIds.has(item.id));
+          const candidates = pool.length > 0 ? [...pool] : [...cList];
+          return candidates.slice(0, Math.min(3, candidates.length));
+        }
+
+        const list = this.getFiltered();
+        if (list.length === 0) return [];
+        const pool = list.filter(item => !excludeIds.has(item.id));
+        const candidates = pool.length > 0 ? [...pool] : [...list];
+        for (let i = candidates.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
+        }
+        return candidates.slice(0, Math.min(3, candidates.length));
+      }
+    };
+
+    function syncPoolHeaderUI() {
+      const unlocked = walletBalance > 0;
+      document.getElementById("pool-heading").textContent = unlocked ? "Live Number Pool" : "Countries & Price List";
+      document.getElementById("pool-subtitle").textContent = unlocked
+        ? "Numbers unlocked • Instant WhatsApp-ready claim"
+        : "Numbers hidden until wallet balance is added";
+      document.getElementById("pool-count-badge").textContent = unlocked
+        ? `${NumberPoolService.records.length} Ready`
+        : `${NumberPoolService.countrySummaries.length} Countries`;
+      document.getElementById("btn-change-first-label").textContent = unlocked ? "Change 1st Number" : "Change 1st Country";
+      document.getElementById("btn-next-three-label").textContent = unlocked ? "Random 3 Numbers" : "Next 3 Countries";
+    }
+
+    function showAppToast(msg) {
+      const toast = document.getElementById("global-toast");
+      document.getElementById("global-toast-msg").textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(window.__appToastTimer);
+      window.__appToastTimer = setTimeout(() => toast.classList.add("hidden"), 2200);
+    }
+
+    function syncWalletUI() {
+      document.getElementById("wallet-balance").textContent = `₹${walletBalance.toFixed(2)}`;
+      document.getElementById("stat-wallet").textContent = `₹${walletBalance.toFixed(2)}`;
+      document.getElementById("stat-claimed").textContent = String(claimedOrders.length);
+      syncPoolHeaderUI();
+    }
+
+    function applyUserStatus(status) {
+      const isBlocked = String(status || "").toLowerCase() === "blocked";
+      document.getElementById("menu-user-status").textContent = isBlocked ? "Blocked" : "Active";
+      document.getElementById("profile-status-badge").textContent = isBlocked ? "Blocked" : "Active";
+      if (isBlocked) {
+        document.getElementById("blocked-modal").classList.remove("hidden");
+      } else {
+        document.getElementById("blocked-modal").classList.add("hidden");
+      }
+    }
+
+    function applySettingsData(settings) {
+      if (!settings) return;
+      const sig = JSON.stringify({
+        min_deposit: settings.min_deposit,
+        qr_url: settings.qr_url,
+        upi_id: settings.upi_id
+      });
+      if (sig === lastSettingsSignature) return;
+      lastSettingsSignature = sig;
+
+      if (settings.min_deposit !== undefined) {
+        minDeposit = Number(settings.min_deposit) || 100;
+        document.getElementById("deposit-amount").min = minDeposit;
+        if (Number(document.getElementById("deposit-amount").value) < minDeposit) {
+          document.getElementById("deposit-amount").value = minDeposit;
+        }
+        document.getElementById("min-deposit-note").textContent = `Min deposit: ₹${minDeposit} • Scan live QR & submit UTR`;
+      }
+      if (settings.qr_url) {
+        document.getElementById("live-qr-img").src = settings.qr_url;
+      }
+      if (settings.upi_id) {
+        document.getElementById("live-upi-id").textContent = settings.upi_id;
+      }
+    }
+
+    function applyNumbersData(numbersData, forceRender = false) {
+      const sig = JSON.stringify(numbersData || {});
+      if (sig === lastNumbersSignature && !forceRender) return;
+      lastNumbersSignature = sig;
+
+      NumberPoolService.setFromDB(numbersData);
+      currentBatch = NumberPoolService.getBatch3();
+      renderCountryPills();
+      renderSlots(true, false);
+    }
+
+    async function forceInstantSync(showFeedback = false) {
+      if (!currentUser || isSyncing) return;
+      isSyncing = true;
+      try {
+        const [settings, userDoc, ordersData, numbersData] = await Promise.all([
+          RealtimeDB.get("settings").catch(() => null),
+          RealtimeDB.get(`users/${currentUser.uid}`).catch(() => null),
+          RealtimeDB.get(`users/${currentUser.uid}/orders`).catch(() => null),
+          RealtimeDB.get("numbers").catch(() => null)
+        ]);
+
+        applySettingsData(settings);
+
+        let balanceChanged = false;
+        if (userDoc) {
+          const nextBal = Number(userDoc.balance || 0);
+          if (nextBal !== walletBalance) {
+            walletBalance = nextBal;
+            balanceChanged = true;
+          }
+          applyUserStatus(userDoc.status);
+        }
+
+        claimedOrders = ordersData ? Object.values(ordersData).reverse() : [];
+        renderOrders();
+        syncWalletUI();
+
+        if (balanceChanged) {
+          currentBatch = NumberPoolService.getBatch3();
+          renderSlots(true, false);
+        }
+        applyNumbersData(numbersData, showFeedback);
+
+        if (showFeedback) showAppToast("Synced with Admin DB");
+      } catch (e) {
+        if (showFeedback) showAppToast("Sync failed — check connection");
+      } finally {
+        isSyncing = false;
+      }
+    }
+
+    function switchAuthTab(mode) {
+      const signinTab = document.getElementById("tab-signin");
+      const regTab = document.getElementById("tab-register");
+      const signinPanel = document.getElementById("panel-signin");
+      const regPanel = document.getElementById("panel-register");
+      if (mode === "signin") {
+        signinTab.setAttribute("aria-selected", "true");
+        regTab.setAttribute("aria-selected", "false");
+        signinTab.className = "py-gutter-sm px-gutter-md rounded-sm bg-surface-container-high text-primary font-label text-label-lg transition-colors duration-state-change";
+        regTab.className = "py-gutter-sm px-gutter-md rounded-sm text-on-surface-variant font-label text-label-lg transition-colors duration-state-change hover:text-on-surface";
+        signinPanel.classList.remove("hidden"); signinPanel.classList.add("flex");
+        regPanel.classList.add("hidden"); regPanel.classList.remove("flex");
+      } else {
+        regTab.setAttribute("aria-selected", "true");
+        signinTab.setAttribute("aria-selected", "false");
+        regTab.className = "py-gutter-sm px-gutter-md rounded-sm bg-surface-container-high text-primary font-label text-label-lg transition-colors duration-state-change";
+        signinTab.className = "py-gutter-sm px-gutter-md rounded-sm text-on-surface-variant font-label text-label-lg transition-colors duration-state-change hover:text-on-surface";
+        regPanel.classList.remove("hidden"); regPanel.classList.add("flex");
+        signinPanel.classList.add("hidden"); signinPanel.classList.remove("flex");
+      }
+    }
+
+    function togglePassword(inputId, btn) {
+      const input = document.getElementById(inputId);
+      const icon = btn.querySelector(".material-symbols-outlined");
+      if (input.type === "password") {
+        input.type = "text"; icon.textContent = "visibility_off";
+      } else {
+        input.type = "password"; icon.textContent = "visibility";
+      }
+    }
+
+    async function enterApp(userObj, persist = true) {
+      currentUser = userObj;
+      const name = userObj.name || "Nexus User";
+      const email = userObj.email;
+      const uid = userObj.uid;
+      const initials = name.split(" ").map(p => p[0]).join("").slice(0, 2).toUpperCase() || "NX";
+
+      document.getElementById("header-initials").textContent = initials;
+      document.getElementById("profile-initials").textContent = initials;
+      document.getElementById("menu-user-name").textContent = name;
+      document.getElementById("profile-name").textContent = name;
+      document.getElementById("menu-user-email").textContent = email;
+      document.getElementById("profile-email").textContent = email;
+      document.getElementById("menu-user-uid").textContent = `ID: ${uid}`;
+      document.getElementById("profile-uid").textContent = `ID: ${uid}`;
+
+      if (persist) {
+        try {
+          localStorage.setItem(SESSION_KEY, JSON.stringify({ uid, name, email, loggedIn: true }));
+        } catch (e) {}
+      }
+
+      document.getElementById("auth-view").classList.add("hidden");
+      document.getElementById("app-shell").classList.remove("hidden");
+      switchMainTab("numbers");
+      await forceInstantSync(false);
+    }
+
+    async function handleSignIn(e) {
+      e.preventDefault();
+      const email = document.getElementById("login-email").value.trim().toLowerCase();
+      const password = document.getElementById("login-password").value;
+      const remember = document.getElementById("remember-me").checked;
+      const feedback = document.getElementById("signin-feedback");
+      const uid = makeUidFromEmail(email);
+
+      try {
+        const existing = await RealtimeDB.get(`users/${uid}`);
+        if (!existing) {
+          feedback.textContent = "Account not found. Please create an account first.";
+          feedback.classList.remove("hidden");
+          return;
+        }
+        if (existing.password !== password) {
+          feedback.textContent = "Incorrect password for this email.";
+          feedback.classList.remove("hidden");
+          return;
+        }
+        feedback.classList.add("hidden");
+        showAppToast("Signed in successfully");
+        await enterApp({ uid, name: existing.name, email }, remember);
+      } catch (err) {
+        feedback.textContent = "Could not connect to Realtime Database.";
+        feedback.classList.remove("hidden");
+      }
+    }
+
+    async function handleRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById("reg-name").value.trim() || "Nexus User";
+      const email = document.getElementById("reg-email").value.trim().toLowerCase();
+      const pw = document.getElementById("reg-password").value;
+      const confirm = document.getElementById("reg-confirm").value;
+      const feedback = document.getElementById("register-feedback");
+
+      if (pw !== confirm) {
+        feedback.textContent = "Passwords do not match.";
+        feedback.classList.remove("hidden");
+        return;
+      }
+
+      const uid = makeUidFromEmail(email);
+      try {
+        const existing = await RealtimeDB.get(`users/${uid}`);
+        if (existing) {
+          feedback.textContent = "This email is already registered. Please Sign In.";
+          feedback.classList.remove("hidden");
+          return;
+        }
+        await RealtimeDB.set(`users/${uid}`, {
+          name,
+          email,
+          password: pw,
+          balance: 0,
+          status: "active",
+          createdAt: Date.now()
+        });
+        feedback.classList.add("hidden");
+        showAppToast("Account created in Realtime DB");
+        await enterApp({ uid, name, email }, true);
+      } catch (err) {
+        feedback.textContent = "Registration failed. Check Realtime DB rules.";
+        feedback.classList.remove("hidden");
+      }
+    }
+
+    function logoutToAuth() {
+      try {
+        localStorage.removeItem(SESSION_KEY);
+      } catch (e) {}
+      currentUser = null;
+      walletBalance = 0;
+      currentBatch = [];
+      lastNumbersSignature = "";
+      lastSettingsSignature = "";
+      document.getElementById("login-password").value = "";
+      document.getElementById("blocked-modal").classList.add("hidden");
+      document.getElementById("profile-menu").classList.add("hidden");
+      document.getElementById("app-shell").classList.add("hidden");
+      document.getElementById("auth-view").classList.remove("hidden");
+      switchAuthTab("signin");
+      showAppToast("Signed out — Password required next time");
+    }
+
+    function toggleProfileMenu() { document.getElementById("profile-menu").classList.toggle("hidden"); }
+
+    function switchMainTab(tab) {
+      const tabs = ["numbers", "funds", "orders", "profile"];
+      tabs.forEach(t => {
+        const panel = document.getElementById(`tab-panel-${t}`);
+        const btn = document.getElementById(`nav-btn-${t}`);
+        const icon = btn.querySelector(".material-symbols-outlined");
+        if (t === tab) {
+          panel.classList.remove("hidden");
+          btn.className = "flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm rounded-md bg-surface-variant text-primary";
+          icon.style.fontVariationSettings = "'FILL' 1";
+        } else {
+          panel.classList.add("hidden");
+          btn.className = "flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm rounded-md text-on-surface-variant hover:text-on-surface";
+          icon.style.fontVariationSettings = "'FILL' 0";
+        }
+      });
+      document.getElementById("profile-menu").classList.add("hidden");
+      if (tab === "orders") renderOrders();
+      if (currentUser) forceInstantSync(false);
+    }
+
+    function renderCountryPills() {
+      const container = document.getElementById("country-pills");
+      container.innerHTML = NumberPoolService.countries.map(c => {
+        const active = NumberPoolService.selectedCountry === c.code;
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${active}"
+            onclick="selectCountry('${escapeHtml(c.code)}')"
+            class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border font-label text-label-sm transition-colors duration-state-change ${
+              active
+                ? "bg-surface-variant border-primary text-primary"
+                : "bg-surface-container border-outline-variant text-on-surface-variant hover:text-on-surface"
+            }"
+          >
+            <span>${escapeHtml(c.label)}${c.dial ? " " + escapeHtml(c.dial) : ""}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderSlots(animateAll = false, animateFirstOnly = false) {
+      const grid = document.getElementById("slots-grid");
+      const unlocked = walletBalance > 0;
+
+      if (currentBatch.length === 0) {
+        grid.innerHTML = `
+          <div class="rounded-lg bg-surface-container border border-outline-variant p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-headline-lg text-on-surface-variant" aria-hidden="true">sim_card_alert</span>
+            <p class="font-body text-body-md text-on-surface-variant">No countries or numbers available yet. Add from Admin or check filter.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = currentBatch.map((item, idx) => {
+        const animStyle = animateAll
+          ? `animation-delay: ${idx * 65}ms;`
+          : (animateFirstOnly && idx === 0 ? "" : "animation: none;");
+        const animClass = (animateAll || (animateFirstOnly && idx === 0)) ? "slot-animate" : "";
+
+        if (!unlocked) {
+          return `
+            <article
+              style="${animStyle}"
+              class="${animClass} rounded-lg bg-surface-container/90 backdrop-blur-xl border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md hover:border-secondary/40 transition-colors duration-state-change"
+            >
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-secondary">${escapeHtml(item.code)} ${escapeHtml(item.dial)}</span>
+                  <h3 class="font-body text-title-md text-on-surface">${escapeHtml(item.country)}</h3>
+                </div>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-variant border border-primary/40 font-mono text-mono-sm text-primary tabular-nums">₹${escapeHtml(item.price)}</span>
+              </header>
+
+              <div class="flex items-center justify-between gap-gutter-sm bg-surface-container-low rounded-md px-gutter-md py-gutter-sm border border-outline-variant">
+                <div class="flex items-center gap-gutter-xs text-on-surface-variant">
+                  <span class="material-symbols-outlined text-title-md text-warning" aria-hidden="true">lock</span>
+                  <span class="font-mono text-mono-sm">Number Hidden (Add Funds)</span>
+                </div>
+                <span class="font-label text-label-sm text-secondary">Rate: ₹${escapeHtml(item.price)}</span>
+              </div>
+
+              <footer>
+                <button
+                  type="button"
+                  onclick="switchMainTab('funds')"
+                  class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-md bg-surface-container-high border border-primary/40 text-primary font-label text-label-lg transition-colors duration-state-change hover:bg-primary hover:text-on-primary"
+                >
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_card</span>
+                  <span>Add Funds to Unlock — ₹${escapeHtml(item.price)}</span>
+                </button>
+              </footer>
+            </article>
+          `;
+        }
+
+        return `
+          <article
+            style="${animStyle}"
+            class="${animClass} rounded-lg bg-surface-container/90 backdrop-blur-xl border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md hover:border-primary/40 transition-colors duration-state-change"
+          >
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant font-label text-label-sm text-on-surface">${escapeHtml(item.code)} ${escapeHtml(item.dial)}</span>
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+                  <h3 class="font-body text-title-md text-on-surface">${escapeHtml(item.country)}</h3>
+                </div>
+              </div>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-variant border border-primary/40 font-mono text-mono-sm text-primary tabular-nums">₹${escapeHtml(item.price)}</span>
+            </header>
+
+            <div class="flex items-center justify-between gap-gutter-sm bg-surface-container-low rounded-md px-gutter-md py-gutter-sm border border-outline-variant">
+              <span class="font-mono text-mono-lg text-on-background tabular-nums tracking-tight">${escapeHtml(item.number)}</span>
+              <button
+                type="button"
+                data-copy="${escapeHtml(item.number)}"
+                onclick="copyTextFromBtn(this, 'Copy')"
+                class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-high border border-outline-variant text-secondary font-label text-label-sm hover:border-secondary transition-colors duration-state-change"
+              >
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+                <span>Copy</span>
+              </button>
+            </div>
+
+            <footer>
+              <button
+                type="button"
+                data-id="${escapeHtml(item.id)}"
+                data-country="${escapeHtml(item.country)}"
+                data-code="${escapeHtml(item.code)}"
+                data-dial="${escapeHtml(item.dial)}"
+                data-number="${escapeHtml(item.number)}"
+                data-price="${escapeHtml(item.price)}"
+                onclick="claimNumberFromBtn(this)"
+                class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-md bg-primary text-on-primary font-label text-label-lg transition-transform duration-state-change hover:bg-primary-container active:scale-95"
+              >
+                <span>Select / Claim — ₹${escapeHtml(item.price)}</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+              </button>
+            </footer>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function showSkeletons() {
+      const grid = document.getElementById("slots-grid");
+      grid.innerHTML = [0, 1, 2].map(() => `
+        <div class="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex justify-between">
+            <div class="h-6 w-32 rounded-full skeleton-shimmer"></div>
+            <div class="h-6 w-14 rounded-full skeleton-shimmer"></div>
+          </div>
+          <div class="h-12 w-full rounded-md skeleton-shimmer"></div>
+          <div class="h-10 w-full rounded-md skeleton-shimmer"></div>
+        </div>
+      `).join("");
+    }
+
+    function selectCountry(code) {
+      NumberPoolService.selectedCountry = code;
+      currentBatch = NumberPoolService.getBatch3();
+      renderCountryPills();
+      renderSlots(true, false);
+    }
+
+    function filterBySearch(val) {
+      NumberPoolService.searchQuery = val;
+      currentBatch = NumberPoolService.getBatch3();
+      renderSlots(false, false);
+    }
+
+    function changeFirstNumber() {
+      const list = walletBalance > 0 ? NumberPoolService.getFiltered() : NumberPoolService.getFilteredCountries();
+      if (list.length === 0 || currentBatch.length === 0) return;
+      const usedIds = new Set(currentBatch.map(x => x.id));
+      const candidates = list.filter(x => !usedIds.has(x.id));
+      const pool = candidates.length > 0 ? candidates : list.filter(x => x.id !== currentBatch[0].id);
+      if (pool.length === 0) return;
+      currentBatch[0] = pool[Math.floor(Math.random() * pool.length)];
+      renderSlots(false, true);
+    }
+
+    function nextThreeNumbers() {
+      showSkeletons();
+      setTimeout(() => {
+        const prevIds = new Set(currentBatch.map(x => x.id));
+        currentBatch = NumberPoolService.getBatch3(prevIds);
+        renderSlots(true, false);
+      }, 180);
+    }
+
+    function copyTextFromBtn(btn, defaultLabel) {
+      const num = btn.getAttribute("data-copy") || "";
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(num).catch(() => {});
+      }
+      const icon = btn.querySelector(".material-symbols-outlined");
+      const label = btn.querySelector("span:last-child");
+      icon.textContent = "check";
+      label.textContent = "Copied!";
+      btn.classList.add("border-primary", "text-primary");
+      setTimeout(() => {
+        icon.textContent = "content_copy";
+        label.textContent = defaultLabel;
+        btn.classList.remove("border-primary", "text-primary");
+      }, 1500);
+    }
+
+    async function claimNumberFromBtn(btn) {
+      if (!currentUser) return;
+      const numId = btn.getAttribute("data-id");
+      const country = btn.getAttribute("data-country");
+      const code = btn.getAttribute("data-code");
+      const dial = btn.getAttribute("data-dial");
+      const num = btn.getAttribute("data-number");
+      const price = Number(btn.getAttribute("data-price") || 0);
+
+      if (walletBalance < price) {
+        showAppToast("Insufficient balance — Add Funds");
+        switchMainTab("funds");
+        return;
+      }
+      const nextBalance = Number((walletBalance - price).toFixed(2));
+      try {
+        await RealtimeDB.patch(`users/${currentUser.uid}`, { balance: nextBalance });
+        await RealtimeDB.patch(`numbers/${numId}`, { available: false });
+        const orderItem = { country, code, dial, number: num, price, time: new Date().toLocaleString() };
+        await RealtimeDB.push(`users/${currentUser.uid}/orders`, orderItem);
+        walletBalance = nextBalance;
+        claimedOrders.unshift(orderItem);
+        syncWalletUI();
+        lastNumbersSignature = "";
+        await forceInstantSync(false);
+        showAppToast(`Claimed ${num}`);
+      } catch (e) {
+        showAppToast("Error claiming number");
+      }
+    }
+
+    function setAmount(val) {
+      document.getElementById("deposit-amount").value = val;
+    }
+
+    async function submitPaymentProof(e) {
+      e.preventDefault();
+      if (!currentUser) return;
+      const amount = parseFloat(document.getElementById("deposit-amount").value || "0");
+      const utr = document.getElementById("deposit-utr").value.trim();
+      if (!utr || amount < minDeposit) {
+        showAppToast(`Minimum deposit is ₹${minDeposit}`);
+        return;
+      }
+
+      const btn = document.getElementById("submit-proof-btn");
+      btn.disabled = true;
+      try {
+        await RealtimeDB.push("deposits", {
+          uid: currentUser.uid,
+          email: currentUser.email,
+          amount,
+          utr,
+          status: "pending",
+          createdAt: Date.now()
+        });
+        const list = document.getElementById("deposit-history");
+        const row = document.createElement("div");
+        row.className = "rounded-md bg-surface-container border border-primary/40 p-gutter-md flex items-center justify-between gap-gutter-sm";
+        row.innerHTML = `
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-on-surface tabular-nums">UTR: ${escapeHtml(utr)}</span>
+            <span class="text-body-md text-on-surface-variant">₹${amount.toFixed(2)} • Just now</span>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-warning/15 border border-warning/40 text-warning font-label text-label-sm">Pending Verification</span>
+        `;
+        list.prepend(row);
+        document.getElementById("deposit-utr").value = "";
+        showAppToast("UTR submitted to Realtime DB");
+      } catch (err) {
+        showAppToast("Failed to submit UTR");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function renderOrders() {
+      document.getElementById("orders-count-badge").textContent = `${claimedOrders.length} Claimed`;
+      const container = document.getElementById("orders-list");
+      if (claimedOrders.length === 0) {
+        container.innerHTML = `<p class="text-body-md text-on-surface-variant">No numbers claimed yet.</p>`;
+        return;
+      }
+      container.innerHTML = claimedOrders.map(order => `
+        <article class="rounded-lg bg-surface-container/90 backdrop-blur-xl border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant font-label text-label-sm text-on-surface">${escapeHtml(order.code)} ${escapeHtml(order.dial)}</span>
+              <h3 class="font-body text-title-md text-on-surface">${escapeHtml(order.country)}</h3>
+            </div>
+            <span class="font-mono text-mono-sm text-primary tabular-nums">₹${Number(order.price).toFixed(2)}</span>
+          </header>
+
+          <div class="flex items-center justify-between gap-gutter-sm bg-surface-container-low rounded-md px-gutter-md py-gutter-sm border border-outline-variant">
+            <span class="font-mono text-mono-lg text-on-background tabular-nums">${escapeHtml(order.number)}</span>
+            <button
+              type="button"
+              data-copy="${escapeHtml(order.number)}"
+              onclick="copyTextFromBtn(this, 'Copy Number')"
+              class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-high border border-outline-variant text-secondary font-label text-label-sm hover:border-secondary transition-colors"
+            >
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+              <span>Copy Number</span>
+            </button>
+          </div>
+
+          <footer class="flex items-center justify-between text-body-md text-on-surface-variant">
+            <span>${escapeHtml(order.time || "Claimed")}</span>
+            <span class="text-primary font-label text-label-sm">Delivered</span>
+          </footer>
+        </article>
+      `).join("");
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && currentUser) {
+        forceInstantSync(false);
+      }
+    });
+    window.addEventListener("focus", () => {
+      if (currentUser) {
+        forceInstantSync(false);
+      }
+    });
+
+    (async function initApp() {
+      renderCountryPills();
+      renderSlots(false, false);
+      renderOrders();
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+        if (saved && saved.loggedIn && saved.uid) {
+          await enterApp(saved, true);
+        }
+      } catch (e) {}
+
+      setInterval(() => {
+        if (currentUser && !document.hidden) {
+          forceInstantSync(false);
+        }
+      }, 2000);
+    })();
+  </script>
+</body></html>
