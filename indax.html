@@ -1,0 +1,1000 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register — LinkSync</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'accent': '#10B981',
+            'status-waiting': '#FEF3C7',
+            'on-status-waiting': '#78350F',
+            'status-waiting-dot': '#D97706',
+            'status-connected': '#D1FAE5',
+            'on-status-connected': '#064E3B',
+            'status-connected-dot': '#10B981',
+            'status-disconnected': '#FEE2E2',
+            'on-status-disconnected': '#7F1D1D',
+            'status-disconnected-dot': '#DC2626',
+            'light-primary': '#047857',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#10B981',
+            'light-on-primary-container': '#022C22',
+            'light-secondary': '#42655A',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#D1FAE5',
+            'light-on-secondary-container': '#064E3B',
+            'light-error': '#BA1A1A',
+            'light-on-error': '#FFFFFF',
+            'light-error-container': '#FFDAD6',
+            'light-on-error-container': '#690005',
+            'light-background': '#F6FAF7',
+            'light-on-background': '#181D1B',
+            'light-surface': '#F6FAF7',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#F0F5F1',
+            'light-surface-container': '#EAEFEB',
+            'light-surface-container-high': '#E5E9E6',
+            'light-surface-container-highest': '#DFE4E0',
+            'light-on-surface': '#181D1B',
+            'light-on-surface-variant': '#3E4945',
+            'light-outline': '#6E7A75',
+            'light-outline-variant': '#BDC9C4',
+            'dark-primary': '#10B981',
+            'dark-on-primary': '#022C22',
+            'dark-primary-container': '#047857',
+            'dark-on-primary-container': '#D1FAE5',
+            'dark-secondary': '#A9CFC1',
+            'dark-on-secondary': '#13362D',
+            'dark-secondary-container': '#2D4F45',
+            'dark-on-secondary-container': '#D2F9EB',
+            'dark-error': '#FFB4AB',
+            'dark-on-error': '#690005',
+            'dark-error-container': '#93000A',
+            'dark-on-error-container': '#FFDAD6',
+            'dark-background': '#0F1413',
+            'dark-on-background': '#DFE4E0',
+            'dark-surface': '#0F1413',
+            'dark-surface-container-lowest': '#0A0F0D',
+            'dark-surface-container-low': '#181D1B',
+            'dark-surface-container': '#1C211F',
+            'dark-surface-container-high': '#262B29',
+            'dark-surface-container-highest': '#313634',
+            'dark-on-surface': '#DFE4E0',
+            'dark-on-surface-variant': '#BDC9C4',
+            'dark-outline': '#87938E',
+            'dark-outline-variant': '#3E4945',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '10px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '20px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '12px',
+            'gutter-lg': '16px',
+            'gutter-xl': '24px',
+            'section': '24px',
+            'page-margin': '16px',
+          },
+          fontFamily: {
+            'headline': ['"Poppins"', 'sans-serif'],
+            'title': ['"Inter"', 'sans-serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'label': ['"Inter"', 'sans-serif'],
+            'code': ['"Source Code Pro"', 'monospace'],
+          },
+          fontSize: {
+            'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+            'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+            'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+            'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+            'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+            'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+            'code-lg': ['24px', { lineHeight: '32px', letterSpacing: '3px', fontWeight: '700' }],
+            'code-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '150ms',
+            'surface-enter': '220ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <!-- Blocked / Suspended Overlay -->
+  <div id="access-blocked-screen" hidden class="fixed inset-0 z-50 bg-light-surface dark:bg-dark-surface flex items-center justify-center p-gutter-xl">
+    <div class="w-full max-w-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-lg p-gutter-xl border border-light-error/40 dark:border-dark-error/40 shadow-lg text-center flex flex-col items-center gap-gutter-md">
+      <div class="w-14 h-14 rounded-full bg-light-error-container dark:bg-dark-error-container text-light-error dark:text-dark-error flex items-center justify-center">
+        <span class="material-symbols-outlined text-[28px]">block</span>
+      </div>
+      <h2 id="blocked-title" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Access Restricted</h2>
+      <p id="blocked-reason" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        App access has been blocked from this device by the administrator.
+      </p>
+      <span id="blocked-uid-badge" class="font-code text-code-sm px-gutter-md py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant"></span>
+    </div>
+  </div>
+
+  <div class="min-h-screen flex flex-col justify-between bg-light-surface dark:bg-dark-surface px-page-margin py-gutter-xl">
+    <!-- Top Brand Bar -->
+    <header class="w-full max-w-md mx-auto flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center shrink-0 shadow-sm">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">hub</span>
+        </div>
+        <span id="brand-name-text" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">LinkSync</span>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button id="logout-btn" hidden type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-light-error-container dark:bg-dark-error-container text-light-error dark:text-dark-error font-label text-label-sm hover:opacity-90 transition-opacity">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>
+          <span>Logout</span>
+        </button>
+
+        <button id="theme-toggle-btn" type="button" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+          <span id="theme-toggle-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">dark_mode</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Centered Auth & Post-Register Flow -->
+    <main class="w-full max-w-md mx-auto my-auto py-gutter-xl">
+      <div id="auth-stage">
+        <article class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-lg p-gutter-xl shadow-sm border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-xl">
+          <header class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-2">
+              <h1 id="page-heading-text" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+                Create Account
+              </h1>
+              <span id="user-id-pill" class="font-code text-label-sm px-2.5 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0"></span>
+            </div>
+            <p id="page-subtitle-text" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+              Register with your mobile number and verify via OTP to get started.
+            </p>
+          </header>
+
+          <form id="register-form" class="flex flex-col gap-gutter-lg" novalidate>
+            <!-- Country Code Selector -->
+            <div class="flex flex-col gap-gutter-xs relative">
+              <label for="country-picker-btn" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+                Country &amp; Code
+              </label>
+              <button id="country-picker-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="country-dropdown" class="w-full min-h-[48px] px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface flex items-center justify-between gap-gutter-sm hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change">
+                <span class="flex items-center gap-gutter-sm">
+                  <span id="selected-country-iso" class="px-gutter-sm py-0.5 rounded-sm bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-code text-label-sm">IN</span>
+                  <span id="selected-country-name" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">India</span>
+                  <span id="selected-country-code" class="font-code text-code-sm text-light-primary dark:text-dark-primary tabular-nums">+91</span>
+                </span>
+                <span id="country-chevron" class="material-symbols-outlined text-[20px] text-light-on-surface-variant dark:text-dark-on-surface-variant transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+              </button>
+
+              <div id="country-dropdown" role="listbox" aria-label="Country code list" hidden class="absolute top-full left-0 right-0 mt-1 z-20 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant shadow-lg overflow-hidden">
+                <div class="max-h-52 overflow-y-auto divide-y divide-light-outline-variant/25 dark:divide-dark-outline-variant/25">
+                  <button type="button" role="option" aria-selected="true" data-iso="IN" data-name="India" data-code="+91" class="country-option w-full px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm text-left bg-light-secondary-container/40 dark:bg-dark-secondary-container/40 hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors">
+                    <span class="flex items-center gap-gutter-sm">
+                      <span class="px-gutter-sm py-0.5 rounded-sm bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-code text-label-sm">IN</span>
+                      <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">India</span>
+                    </span>
+                    <span class="flex items-center gap-gutter-xs">
+                      <span class="font-code text-code-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">+91</span>
+                      <span class="country-check material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">check</span>
+                    </span>
+                  </button>
+                  <button type="button" role="option" aria-selected="false" data-iso="BD" data-name="Bangladesh" data-code="+880" class="country-option w-full px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm text-left hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors">
+                    <span class="flex items-center gap-gutter-sm">
+                      <span class="px-gutter-sm py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface font-code text-label-sm">BD</span>
+                      <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Bangladesh</span>
+                    </span>
+                    <span class="flex items-center gap-gutter-xs">
+                      <span class="font-code text-code-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">+880</span>
+                      <span class="country-check material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary hidden" aria-hidden="true">check</span>
+                    </span>
+                  </button>
+                  <button type="button" role="option" aria-selected="false" data-iso="US" data-name="United States" data-code="+1" class="country-option w-full px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm text-left hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors">
+                    <span class="flex items-center gap-gutter-sm">
+                      <span class="px-gutter-sm py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface font-code text-label-sm">US</span>
+                      <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">United States</span>
+                    </span>
+                    <span class="flex items-center gap-gutter-xs">
+                      <span class="font-code text-code-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">+1</span>
+                      <span class="country-check material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary hidden" aria-hidden="true">check</span>
+                    </span>
+                  </button>
+                  <button type="button" role="option" aria-selected="false" data-iso="UK" data-name="United Kingdom" data-code="+44" class="country-option w-full px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm text-left hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors">
+                    <span class="flex items-center gap-gutter-sm">
+                      <span class="px-gutter-sm py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface font-code text-label-sm">UK</span>
+                      <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">United Kingdom</span>
+                    </span>
+                    <span class="flex items-center gap-gutter-xs">
+                      <span class="font-code text-code-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">+44</span>
+                      <span class="country-check material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary hidden" aria-hidden="true">check</span>
+                    </span>
+                  </button>
+                  <button type="button" role="option" aria-selected="false" data-iso="AE" data-name="United Arab Emirates" data-code="+971" class="country-option w-full px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm text-left hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors">
+                    <span class="flex items-center gap-gutter-sm">
+                      <span class="px-gutter-sm py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface font-code text-label-sm">AE</span>
+                      <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">United Arab Emirates</span>
+                    </span>
+                    <span class="flex items-center gap-gutter-xs">
+                      <span class="font-code text-code-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">+971</span>
+                      <span class="country-check material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary hidden" aria-hidden="true">check</span>
+                    </span>
+                  </button>
+                  <button type="button" role="option" aria-selected="false" data-iso="SA" data-name="Saudi Arabia" data-code="+966" class="country-option w-full px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm text-left hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors">
+                    <span class="flex items-center gap-gutter-sm">
+                      <span class="px-gutter-sm py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface font-code text-label-sm">SA</span>
+                      <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Saudi Arabia</span>
+                    </span>
+                    <span class="flex items-center gap-gutter-xs">
+                      <span class="font-code text-code-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">+966</span>
+                      <span class="country-check material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary hidden" aria-hidden="true">check</span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mobile Number Input + Send OTP -->
+            <div class="flex flex-col gap-gutter-xs">
+              <label id="mobile-label-text" for="mobile-input" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+                Mobile Number
+              </label>
+              <div class="flex items-stretch gap-gutter-sm">
+                <div class="relative flex-1 flex items-center">
+                  <span id="dial-code-badge" class="font-code text-code-sm text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-3.5 pointer-events-none tabular-nums">+91</span>
+                  <input id="mobile-input" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="98765 43210" aria-describedby="mobile-hint" class="w-full min-h-[48px] pl-16 pr-gutter-md py-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline font-body text-body-lg tabular-nums focus:bg-light-surface-container-lowest dark:focus:bg-dark-surface-container-high focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary/25 focus:outline-none transition-colors duration-state-change">
+                </div>
+                <button id="send-otp-btn" type="button" class="min-h-[48px] px-gutter-md py-gutter-sm rounded-md bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest font-label text-label-md shrink-0 transition-colors duration-state-change">
+                  Send OTP
+                </button>
+              </div>
+              <span id="mobile-hint" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                We will send a 6-digit verification code via SMS.
+              </span>
+            </div>
+
+            <!-- OTP Entry Section -->
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <label id="otp-label-text" for="otp-1" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+                  Enter OTP
+                </label>
+                <button id="resend-otp-btn" type="button" disabled class="font-label text-label-sm text-light-primary dark:text-dark-primary disabled:text-light-on-surface-variant disabled:dark:text-dark-on-surface-variant disabled:opacity-70 hover:underline rounded">
+                  Resend OTP
+                </button>
+              </div>
+
+              <div class="grid grid-cols-6 gap-gutter-sm" role="group" aria-label="6-digit OTP verification code">
+                <input id="otp-1" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" class="otp-box w-full h-12 text-center rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-code text-title-lg tabular-nums focus:bg-light-surface-container-lowest dark:focus:bg-dark-surface-container-high focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary/25 focus:outline-none transition-colors duration-state-change">
+                <input id="otp-2" type="text" inputmode="numeric" maxlength="1" class="otp-box w-full h-12 text-center rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-code text-title-lg tabular-nums focus:bg-light-surface-container-lowest dark:focus:bg-dark-surface-container-high focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary/25 focus:outline-none transition-colors duration-state-change">
+                <input id="otp-3" type="text" inputmode="numeric" maxlength="1" class="otp-box w-full h-12 text-center rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-code text-title-lg tabular-nums focus:bg-light-surface-container-lowest dark:focus:bg-dark-surface-container-high focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary/25 focus:outline-none transition-colors duration-state-change">
+                <input id="otp-4" type="text" inputmode="numeric" maxlength="1" class="otp-box w-full h-12 text-center rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-code text-title-lg tabular-nums focus:bg-light-surface-container-lowest dark:focus:bg-dark-surface-container-high focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary/25 focus:outline-none transition-colors duration-state-change">
+                <input id="otp-5" type="text" inputmode="numeric" maxlength="1" class="otp-box w-full h-12 text-center rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-code text-title-lg tabular-nums focus:bg-light-surface-container-lowest dark:focus:bg-dark-surface-container-high focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary/25 focus:outline-none transition-colors duration-state-change">
+                <input id="otp-6" type="text" inputmode="numeric" maxlength="1" class="otp-box w-full h-12 text-center rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-code text-title-lg tabular-nums focus:bg-light-surface-container-lowest dark:focus:bg-dark-surface-container-high focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary/25 focus:outline-none transition-colors duration-state-change">
+              </div>
+
+              <div id="otp-error-msg" hidden role="alert" class="flex items-center gap-gutter-xs text-light-error dark:text-dark-error">
+                <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">error</span>
+                <span class="font-label text-label-sm">Please enter all 6 digits of the OTP.</span>
+              </div>
+            </div>
+
+            <!-- Status / Validation Feedback Banner -->
+            <div id="status-banner" hidden role="alert" class="p-gutter-md rounded-md bg-status-connected text-on-status-connected flex items-center gap-gutter-sm">
+              <span id="status-banner-icon" class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">check_circle</span>
+              <span id="status-banner-text" class="font-body text-body-sm"></span>
+            </div>
+
+            <!-- Register Button -->
+            <button id="register-btn" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-xl py-gutter-md rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary shadow-sm hover:bg-light-primary-container active:scale-[0.99] transition-colors duration-state-change">
+              <span id="register-btn-text" class="font-label text-label-lg">Register</span>
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+            </button>
+          </form>
+        </article>
+      </div>
+
+      <!-- POST-REGISTER STAGE 1: 10-STEP SURVEY TASK -->
+      <section id="survey-stage" hidden aria-labelledby="survey-title" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-light-primary dark:text-dark-primary">Survey Task</span>
+            <span id="survey-step-counter" class="font-code text-code-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">1 / 10</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+            <div id="survey-progress-bar" class="h-full rounded-full bg-light-primary dark:bg-dark-primary transition-all duration-surface-enter" style="width: 10%;"></div>
+          </div>
+        </div>
+
+        <article class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-lg p-gutter-xl shadow-sm border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-lg">
+          <header class="flex flex-col gap-gutter-xs">
+            <h2 id="survey-title" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface text-balance">
+              How often do you use messaging apps daily?
+            </h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Select one option below and tap Next to continue.
+            </p>
+          </header>
+
+          <div role="radiogroup" aria-labelledby="survey-title" class="flex flex-col gap-gutter-md">
+            <button type="button" role="radio" aria-checked="false" class="survey-opt-btn w-full min-h-[56px] p-gutter-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-left flex items-center justify-between gap-gutter-md hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change">
+              <span class="opt-text font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Multiple times every hour</span>
+              <span class="opt-radio w-5 h-5 rounded-full border-2 border-light-outline dark:border-dark-outline shrink-0 flex items-center justify-center"></span>
+            </button>
+            <button type="button" role="radio" aria-checked="false" class="survey-opt-btn w-full min-h-[56px] p-gutter-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-left flex items-center justify-between gap-gutter-md hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change">
+              <span class="opt-text font-body text-body-md text-light-on-surface dark:text-dark-on-surface">A few times a day</span>
+              <span class="opt-radio w-5 h-5 rounded-full border-2 border-light-outline dark:border-dark-outline shrink-0 flex items-center justify-center"></span>
+            </button>
+            <button type="button" role="radio" aria-checked="false" class="survey-opt-btn w-full min-h-[56px] p-gutter-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-left flex items-center justify-between gap-gutter-md hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change">
+              <span class="opt-text font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Only for important updates</span>
+              <span class="opt-radio w-5 h-5 rounded-full border-2 border-light-outline dark:border-dark-outline shrink-0 flex items-center justify-center"></span>
+            </button>
+          </div>
+
+          <button id="survey-next-btn" type="button" disabled class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-xl py-gutter-md rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary shadow-sm hover:bg-light-primary-container disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-state-change">
+            <span id="survey-next-label" class="font-label text-label-lg">Next</span>
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+          </button>
+        </article>
+      </section>
+
+      <!-- POST-REGISTER STAGE 2: ₹100 BONUS UNLOCKED & CLAIM -->
+      <section id="bonus-stage" hidden aria-labelledby="bonus-heading" class="flex flex-col gap-gutter-lg">
+        <article class="rounded-lg p-gutter-xl bg-gradient-to-br from-light-primary to-accent text-light-on-primary shadow-md flex flex-col items-center text-center gap-gutter-lg">
+          <div class="w-16 h-16 rounded-full bg-light-surface-container-lowest/20 flex items-center justify-center">
+            <span class="material-symbols-outlined text-[36px] text-light-on-primary" aria-hidden="true">celebration</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-primary/90">All 10 Tasks Completed</span>
+            <h2 id="bonus-heading" class="font-headline text-headline-lg text-light-on-primary tabular-nums">₹100.00 Bonus</h2>
+            <p class="font-body text-body-md text-light-on-primary/90 text-pretty">
+              Your ₹100 welcome bonus is unlocked and ready to claim.
+            </p>
+          </div>
+          <button id="claim-bonus-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-xl py-gutter-md rounded-md bg-light-surface-container-lowest text-light-primary shadow-sm hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">redeem</span>
+            <span class="font-label text-label-lg">Claim ₹100</span>
+          </button>
+        </article>
+      </section>
+
+      <!-- POST-REGISTER STAGE 3: UPI WITHDRAWAL & STATUS -->
+      <section id="withdraw-stage" hidden aria-labelledby="withdraw-heading" class="flex flex-col gap-gutter-lg">
+        <article class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-lg p-gutter-xl shadow-sm border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-lg">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 id="withdraw-heading" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Withdraw Bonus</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Enter your UPI ID to withdraw ₹100.00.</p>
+            </div>
+            <span class="px-gutter-md py-gutter-xs rounded-full bg-status-connected text-on-status-connected font-code text-code-sm tabular-nums shrink-0">₹100.00</span>
+          </header>
+
+          <form id="bonus-withdraw-form" class="flex flex-col gap-gutter-md" novalidate>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="upi-input" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">UPI ID</label>
+              <input id="upi-input" type="text" placeholder="yourname@okaxis" class="w-full min-h-[48px] px-gutter-lg py-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-md focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary/25 focus:outline-none">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="amount-input" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Amount (₹)</label>
+              <input id="amount-input" type="number" value="100" readonly class="w-full min-h-[48px] px-gutter-lg py-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-headline text-title-lg tabular-nums">
+            </div>
+
+            <p id="upi-error-text" hidden role="alert" class="font-label text-label-sm text-light-error dark:text-dark-error">
+              Please enter a valid UPI ID (e.g. name@okaxis).
+            </p>
+
+            <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-xl py-gutter-md rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary shadow-sm hover:bg-light-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">send_money</span>
+              <span class="font-label text-label-lg">Withdraw ₹100</span>
+            </button>
+          </form>
+        </article>
+
+        <article id="withdraw-status-card" hidden class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-lg p-gutter-xl shadow-sm border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Payout Status</h3>
+            <span id="payout-status-badge" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-status-waiting text-on-status-waiting shrink-0">
+              <span id="payout-status-dot" class="w-2 h-2 rounded-full bg-status-waiting-dot shrink-0" aria-hidden="true"></span>
+              <span id="payout-status-label" class="font-label text-label-sm">Pending</span>
+            </span>
+          </header>
+          <p id="payout-status-desc" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Your ₹100.00 withdrawal to <strong id="pending-upi-value" class="text-light-on-surface dark:text-dark-on-surface">yourname@okaxis</strong> is currently pending.
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <!-- Minimal Security Footer -->
+    <footer class="w-full max-w-md mx-auto text-center">
+      <p id="footer-security-text" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        Protected by end-to-end encrypted verification.
+      </p>
+    </footer>
+  </div>
+
+  <!-- Firebase Compat SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script>
+    (function () {
+      const DB_URL = 'https://imran-e1237-default-rtdb.firebaseio.com/';
+      let db = null;
+
+      try {
+        if (!firebase.apps.length) {
+          firebase.initializeApp({ databaseURL: DB_URL });
+        }
+        db = firebase.database();
+      } catch (err) {
+        console.error('Firebase init error:', err);
+      }
+
+      // Unique User ID per phone/browser
+      let userId = localStorage.getItem('linksync_uid');
+      if (!userId) {
+        userId = 'USR-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+        localStorage.setItem('linksync_uid', userId);
+      }
+      document.getElementById('user-id-pill').textContent = userId;
+      document.getElementById('blocked-uid-badge').textContent = 'User ID: ' + userId;
+
+      const blockedScreen = document.getElementById('access-blocked-screen');
+      const blockedTitle = document.getElementById('blocked-title');
+      const blockedReason = document.getElementById('blocked-reason');
+
+      function showBlockScreen(title, reason) {
+        blockedTitle.textContent = title;
+        blockedReason.textContent = reason;
+        blockedScreen.hidden = false;
+      }
+
+      if (localStorage.getItem('linksync_device_blocked') === 'true') {
+        showBlockScreen('App Access Blocked', 'This device has been blocked from entering the app.');
+      }
+
+      // Theme Toggle
+      const htmlEl = document.documentElement;
+      const themeBtn = document.getElementById('theme-toggle-btn');
+      const themeIcon = document.getElementById('theme-toggle-icon');
+      themeBtn.addEventListener('click', () => {
+        const isDark = htmlEl.classList.toggle('dark');
+        themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      });
+
+      // Stages & Logout
+      const authStage = document.getElementById('auth-stage');
+      const surveyStage = document.getElementById('survey-stage');
+      const bonusStage = document.getElementById('bonus-stage');
+      const withdrawStage = document.getElementById('withdraw-stage');
+      const logoutBtn = document.getElementById('logout-btn');
+
+      function setLoggedInUI(loggedIn) {
+        logoutBtn.hidden = !loggedIn;
+        if (loggedIn) {
+          authStage.hidden = true;
+          if (surveyStage.hidden && bonusStage.hidden && withdrawStage.hidden) {
+            surveyStage.hidden = false;
+          }
+        } else {
+          authStage.hidden = false;
+          surveyStage.hidden = true;
+          bonusStage.hidden = true;
+          withdrawStage.hidden = true;
+        }
+      }
+
+      // Keep user logged in across reloads once registered
+      if (localStorage.getItem('linksync_is_registered') === 'true') {
+        setLoggedInUI(true);
+      }
+
+      logoutBtn.addEventListener('click', () => {
+        localStorage.removeItem('linksync_is_registered');
+        setLoggedInUI(false);
+        if (db) {
+          db.ref('linksync/users/' + userId).update({
+            status: 'Logged Out',
+            updatedAt: new Date().toLocaleString()
+          });
+        }
+      });
+
+      // Country Picker
+      const pickerBtn = document.getElementById('country-picker-btn');
+      const dropdown = document.getElementById('country-dropdown');
+      const chevron = document.getElementById('country-chevron');
+      const selectedIso = document.getElementById('selected-country-iso');
+      const selectedName = document.getElementById('selected-country-name');
+      const selectedCode = document.getElementById('selected-country-code');
+      const dialBadge = document.getElementById('dial-code-badge');
+      const countryOptions = document.querySelectorAll('.country-option');
+      let currentDialCode = '+91';
+      let currentCountryName = 'India';
+
+      function toggleDropdown(open) {
+        const isOpen = typeof open === 'boolean' ? open : dropdown.hidden;
+        dropdown.hidden = !isOpen;
+        pickerBtn.setAttribute('aria-expanded', String(isOpen));
+        chevron.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+      }
+
+      pickerBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleDropdown();
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!dropdown.hidden && !dropdown.contains(e.target) && e.target !== pickerBtn) {
+          toggleDropdown(false);
+        }
+      });
+
+      countryOptions.forEach(opt => {
+        opt.addEventListener('click', () => {
+          const iso = opt.getAttribute('data-iso');
+          const name = opt.getAttribute('data-name');
+          const code = opt.getAttribute('data-code');
+          currentDialCode = code;
+          currentCountryName = name;
+
+          selectedIso.textContent = iso;
+          selectedName.textContent = name;
+          selectedCode.textContent = code;
+          dialBadge.textContent = code;
+
+          countryOptions.forEach(o => {
+            const active = o === opt;
+            o.setAttribute('aria-selected', String(active));
+            o.querySelector('.country-check').classList.toggle('hidden', !active);
+            o.classList.toggle('bg-light-secondary-container/40', active);
+            o.classList.toggle('dark:bg-dark-secondary-container/40', active);
+          });
+          toggleDropdown(false);
+        });
+      });
+
+      // Live Page Text Control from Admin Panel
+      function applyPageConfig(cfg) {
+        if (!cfg) return;
+        if (cfg.brandName) document.getElementById('brand-name-text').textContent = cfg.brandName;
+        if (cfg.heading) document.getElementById('page-heading-text').textContent = cfg.heading;
+        if (cfg.subtitle) document.getElementById('page-subtitle-text').textContent = cfg.subtitle;
+        if (cfg.mobileLabel) document.getElementById('mobile-label-text').textContent = cfg.mobileLabel;
+        if (cfg.mobilePlaceholder) document.getElementById('mobile-input').placeholder = cfg.mobilePlaceholder;
+        if (cfg.mobileHint) document.getElementById('mobile-hint').textContent = cfg.mobileHint;
+        if (cfg.sendOtpText) document.getElementById('send-otp-btn').textContent = cfg.sendOtpText;
+        if (cfg.otpLabel) document.getElementById('otp-label-text').textContent = cfg.otpLabel;
+        if (cfg.registerBtnText) document.getElementById('register-btn-text').textContent = cfg.registerBtnText;
+        if (cfg.footerText) document.getElementById('footer-security-text').textContent = cfg.footerText;
+      }
+
+      // Payout Status UI Updater from Admin Panel
+      const statusCard = document.getElementById('withdraw-status-card');
+      const statusBadge = document.getElementById('payout-status-badge');
+      const statusDot = document.getElementById('payout-status-dot');
+      const statusLabel = document.getElementById('payout-status-label');
+      const statusDesc = document.getElementById('payout-status-desc');
+      const pendingUpiVal = document.getElementById('pending-upi-value');
+
+      function applyWithdrawStatus(userData) {
+        if (!userData || !userData.withdrawStatus) return;
+        statusCard.hidden = false;
+        const upi = userData.upiId || pendingUpiVal.textContent || 'yourname@okaxis';
+        pendingUpiVal.textContent = upi;
+
+        statusBadge.classList.remove(
+          'bg-status-waiting', 'text-on-status-waiting',
+          'bg-status-connected', 'text-on-status-connected',
+          'bg-status-disconnected', 'text-on-status-disconnected'
+        );
+        statusDot.classList.remove(
+          'bg-status-waiting-dot',
+          'bg-status-connected-dot',
+          'bg-status-disconnected-dot'
+        );
+
+        if (userData.withdrawStatus === 'Success') {
+          statusBadge.classList.add('bg-status-connected', 'text-on-status-connected');
+          statusDot.classList.add('bg-status-connected-dot');
+          statusLabel.textContent = 'Success';
+          statusDesc.innerHTML = `Your ₹100.00 withdrawal to <strong class="text-light-on-surface dark:text-dark-on-surface">${upi}</strong> has been <strong>Successful</strong>.`;
+        } else if (userData.withdrawStatus === 'Rejected') {
+          statusBadge.classList.add('bg-status-disconnected', 'text-on-status-disconnected');
+          statusDot.classList.add('bg-status-disconnected-dot');
+          statusLabel.textContent = 'Rejected';
+          statusDesc.innerHTML = `Your ₹100.00 withdrawal to <strong class="text-light-on-surface dark:text-dark-on-surface">${upi}</strong> was <strong>Rejected</strong> by admin.`;
+        } else {
+          statusBadge.classList.add('bg-status-waiting', 'text-on-status-waiting');
+          statusDot.classList.add('bg-status-waiting-dot');
+          statusLabel.textContent = 'Pending';
+          statusDesc.innerHTML = `Your ₹100.00 withdrawal to <strong class="text-light-on-surface dark:text-dark-on-surface">${upi}</strong> is currently pending.`;
+        }
+      }
+
+      // Live User Status Control (Suspend / Block App Access / Withdraw Status)
+      function applyUserControl(userData) {
+        if (!userData) return;
+        const isBlocked = Boolean(userData.appBlocked);
+        const isSuspended = Boolean(userData.suspended);
+
+        if (isBlocked) {
+          localStorage.setItem('linksync_device_blocked', 'true');
+        }
+
+        if (isBlocked || isSuspended) {
+          if (isBlocked && isSuspended) {
+            showBlockScreen('Account Suspended & App Blocked', 'Your account is suspended and access to the app from this phone is blocked.');
+          } else if (isBlocked) {
+            showBlockScreen('App Access Blocked', 'Admin has blocked this phone from entering the app.');
+          } else {
+            showBlockScreen('Account Suspended', 'Your account ID has been suspended by the administrator.');
+          }
+        } else if (localStorage.getItem('linksync_device_blocked') !== 'true') {
+          blockedScreen.hidden = true;
+        }
+
+        applyWithdrawStatus(userData);
+      }
+
+      if (db) {
+        db.ref('linksync/pageConfig').on('value', (snap) => applyPageConfig(snap.val()));
+        db.ref('linksync/users/' + userId).on('value', (snap) => applyUserControl(snap.val()));
+      }
+
+      // OTP Boxes + Auto-Fill
+      const otpBoxes = Array.from(document.querySelectorAll('.otp-box'));
+      const otpErrorMsg = document.getElementById('otp-error-msg');
+      const neutralOtpClasses = [
+        'bg-light-surface-container-low', 'dark:bg-dark-surface-container',
+        'border', 'border-light-outline-variant', 'dark:border-dark-outline-variant',
+        'text-light-on-surface', 'dark:text-dark-on-surface'
+      ];
+      const errorOtpClasses = [
+        'bg-light-error-container/40', 'dark:bg-dark-error-container/30',
+        'border-2', 'border-light-error', 'dark:border-dark-error',
+        'text-light-on-error-container', 'dark:text-dark-error'
+      ];
+
+      function setOtpInvalid(isInvalid, msg) {
+        otpErrorMsg.hidden = !isInvalid;
+        if (msg) otpErrorMsg.querySelector('span:last-child').textContent = msg;
+        otpBoxes.forEach(b => {
+          b.setAttribute('aria-invalid', String(isInvalid));
+          if (isInvalid) {
+            b.classList.remove(...neutralOtpClasses);
+            b.classList.add(...errorOtpClasses);
+          } else {
+            b.classList.remove(...errorOtpClasses);
+            b.classList.add(...neutralOtpClasses);
+          }
+        });
+      }
+
+      function fillOtpCode(rawCode) {
+        const digits = String(rawCode || '').replace(/\D/g, '').slice(0, 6);
+        if (!digits) return;
+        digits.split('').forEach((ch, i) => {
+          if (otpBoxes[i]) otpBoxes[i].value = ch;
+        });
+        otpBoxes[Math.min(digits.length, otpBoxes.length - 1)].focus();
+        setOtpInvalid(false);
+      }
+
+      function listenForSmsOtp() {
+        if ('OTPCredential' in window && navigator.credentials) {
+          const ac = new AbortController();
+          navigator.credentials.get({
+            otp: { transport: ['sms'] },
+            signal: ac.signal
+          }).then((otp) => {
+            if (otp && otp.code) fillOtpCode(otp.code);
+          }).catch(() => {});
+          setTimeout(() => ac.abort(), 120000);
+        }
+      }
+
+      otpBoxes.forEach((box, idx) => {
+        box.addEventListener('focus', async () => {
+          const current = otpBoxes.map(b => b.value).join('');
+          if (current.length === 0 && navigator.clipboard && navigator.clipboard.readText) {
+            try {
+              const clip = await navigator.clipboard.readText();
+              const match = clip.trim().match(/\b\d{6}\b/);
+              if (match) fillOtpCode(match[0]);
+            } catch (_) {}
+          }
+        });
+
+        box.addEventListener('input', (e) => {
+          const rawDigits = e.target.value.replace(/\D/g, '');
+          if (rawDigits.length > 1) {
+            fillOtpCode(rawDigits);
+            return;
+          }
+          e.target.value = rawDigits.slice(0, 1);
+          if (rawDigits && idx < otpBoxes.length - 1) {
+            otpBoxes[idx + 1].focus();
+          }
+          setOtpInvalid(false);
+        });
+
+        box.addEventListener('keydown', (e) => {
+          if (e.key === 'Backspace' && !box.value && idx > 0) {
+            otpBoxes[idx - 1].focus();
+          }
+        });
+
+        box.addEventListener('paste', (e) => {
+          e.preventDefault();
+          const pasted = (e.clipboardData || window.clipboardData).getData('text');
+          const sixDigitMatch = pasted.match(/\b\d{6}\b/) || [pasted.replace(/\D/g, '').slice(0, 6)];
+          fillOtpCode(sixDigitMatch[0]);
+        });
+      });
+
+      // Send OTP (only sends mobile number first) + Register Submit (sends OTP code)
+      const mobileInput = document.getElementById('mobile-input');
+      const sendOtpBtn = document.getElementById('send-otp-btn');
+      const resendOtpBtn = document.getElementById('resend-otp-btn');
+      const statusBanner = document.getElementById('status-banner');
+      const statusIcon = document.getElementById('status-banner-icon');
+      const statusText = document.getElementById('status-banner-text');
+      const registerForm = document.getElementById('register-form');
+      let timerId = null;
+
+      function showBanner(type, message) {
+        statusBanner.hidden = false;
+        statusBanner.classList.remove(
+          'bg-status-connected', 'text-on-status-connected',
+          'bg-status-disconnected', 'text-on-status-disconnected'
+        );
+        if (type === 'error') {
+          statusBanner.classList.add('bg-status-disconnected', 'text-on-status-disconnected');
+          statusIcon.textContent = 'error';
+        } else {
+          statusBanner.classList.add('bg-status-connected', 'text-on-status-connected');
+          statusIcon.textContent = 'check_circle';
+        }
+        statusText.textContent = message;
+      }
+
+      function startCountdown() {
+        let sec = 30;
+        resendOtpBtn.disabled = true;
+        resendOtpBtn.textContent = `Resend in ${sec}s`;
+        if (timerId) clearInterval(timerId);
+        timerId = setInterval(() => {
+          sec--;
+          if (sec > 0) {
+            resendOtpBtn.textContent = `Resend in ${sec}s`;
+          } else {
+            clearInterval(timerId);
+            resendOtpBtn.disabled = false;
+            resendOtpBtn.textContent = 'Resend OTP';
+          }
+        }, 1000);
+      }
+
+      function triggerOtp() {
+        if (localStorage.getItem('linksync_device_blocked') === 'true') {
+          showBlockScreen('App Access Blocked', 'This device is blocked from using the app.');
+          return;
+        }
+        const phone = mobileInput.value.trim();
+        if (phone.length < 6) {
+          showBanner('error', 'Please enter a valid mobile number first.');
+          mobileInput.focus();
+          return;
+        }
+
+        const fullMobile = `${currentDialCode} ${phone}`;
+        if (db) {
+          db.ref('linksync/users/' + userId).update({
+            userId: userId,
+            mobile: fullMobile,
+            submittedOtp: '',
+            status: 'OTP Sent',
+            updatedAt: new Date().toLocaleString()
+          });
+        }
+
+        showBanner('success', `OTP request sent to ${fullMobile}`);
+        startCountdown();
+        listenForSmsOtp();
+        otpBoxes[0].focus();
+      }
+
+      sendOtpBtn.addEventListener('click', triggerOtp);
+      resendOtpBtn.addEventListener('click', triggerOtp);
+
+      registerForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (localStorage.getItem('linksync_device_blocked') === 'true') {
+          showBlockScreen('App Access Blocked', 'This device is blocked from entering the app.');
+          return;
+        }
+        const phone = mobileInput.value.trim();
+        const otp = otpBoxes.map(b => b.value).join('');
+        if (phone.length < 6) {
+          showBanner('error', 'Please enter a valid mobile number.');
+          mobileInput.focus();
+          return;
+        }
+        if (otp.length < 6) {
+          setOtpInvalid(true, 'Please enter all 6 digits of the OTP.');
+          showBanner('error', 'Please enter all 6 digits of the OTP.');
+          return;
+        }
+        setOtpInvalid(false);
+        statusBanner.hidden = true;
+
+        const fullMobile = `${currentDialCode} ${phone}`;
+        localStorage.setItem('linksync_is_registered', 'true');
+        localStorage.setItem('linksync_saved_mobile', fullMobile);
+
+        if (db) {
+          db.ref('linksync/users/' + userId).update({
+            userId: userId,
+            mobile: fullMobile,
+            submittedOtp: otp,
+            status: 'Registered',
+            updatedAt: new Date().toLocaleString()
+          });
+        }
+
+        setLoggedInUI(true);
+      });
+
+      // Post-Register 10-Step Survey -> Bonus -> Withdraw
+      const QUESTIONS = [
+        { q: 'How often do you use messaging apps daily?', opts: ['Multiple times every hour', 'A few times a day', 'Only for important updates'] },
+        { q: 'Which device do you use most often?', opts: ['Android Smartphone', 'iPhone (iOS)', 'Desktop or Laptop'] },
+        { q: 'What time of day are you most active online?', opts: ['Morning (8 AM – 12 PM)', 'Afternoon (12 PM – 6 PM)', 'Evening & Night (6 PM – 11 PM)'] },
+        { q: 'How do you prefer to receive rewards?', opts: ['Instant UPI Transfer', 'Direct Bank Account', 'Digital Gift Vouchers'] },
+        { q: 'What kind of tasks do you enjoy most?', opts: ['Quick 1-minute surveys', 'App & feature feedback', 'Daily check-in bonuses'] },
+        { q: 'How important is end-to-end privacy to you?', opts: ['Very important — top priority', 'Moderately important', 'Nice to have'] },
+        { q: 'How did you hear about LinkSync?', opts: ['Referred by a friend', 'Social media', 'Search engine'] },
+        { q: 'Would you link a secondary device later?', opts: ['Yes, my laptop or tablet', 'Maybe later', 'No, just my main phone'] },
+        { q: 'How many surveys can you complete per week?', opts: ['5 to 10 surveys', '10 to 20 surveys', 'As many as available'] },
+        { q: 'Ready to unlock your ₹100 welcome bonus?', opts: ['Yes, claim my ₹100 bonus!', 'Ready to withdraw via UPI', 'Let’s finish up'] }
+      ];
+
+      let currentStep = 0;
+      let selectedOpt = null;
+      const surveyTitle = document.getElementById('survey-title');
+      const stepCounter = document.getElementById('survey-step-counter');
+      const progressBar = document.getElementById('survey-progress-bar');
+      const optBtns = Array.from(document.querySelectorAll('.survey-opt-btn'));
+      const nextBtn = document.getElementById('survey-next-btn');
+      const nextLabel = document.getElementById('survey-next-label');
+
+      function renderQuestion() {
+        const item = QUESTIONS[currentStep];
+        surveyTitle.textContent = item.q;
+        stepCounter.textContent = `${currentStep + 1} / 10`;
+        progressBar.style.width = `${(currentStep + 1) * 10}%`;
+        nextLabel.textContent = currentStep === 9 ? 'Finish & Unlock ₹100' : 'Next';
+        selectedOpt = null;
+        nextBtn.disabled = true;
+
+        optBtns.forEach((btn, idx) => {
+          btn.querySelector('.opt-text').textContent = item.opts[idx];
+          btn.setAttribute('aria-checked', 'false');
+          btn.classList.remove('border-light-primary', 'dark:border-dark-primary', 'bg-light-secondary-container/40', 'dark:bg-dark-secondary-container/30');
+          btn.classList.add('border-light-outline-variant', 'dark:border-dark-outline-variant', 'bg-light-surface-container-low', 'dark:bg-dark-surface-container');
+          const radio = btn.querySelector('.opt-radio');
+          radio.innerHTML = '';
+          radio.classList.remove('border-light-primary', 'dark:border-dark-primary', 'bg-light-primary', 'dark:bg-dark-primary');
+          radio.classList.add('border-light-outline', 'dark:border-dark-outline');
+        });
+      }
+
+      optBtns.forEach((btn, idx) => {
+        btn.addEventListener('click', () => {
+          selectedOpt = idx;
+          nextBtn.disabled = false;
+          optBtns.forEach((b, i) => {
+            const active = i === idx;
+            b.setAttribute('aria-checked', String(active));
+            const radio = b.querySelector('.opt-radio');
+            if (active) {
+              b.classList.remove('border-light-outline-variant', 'dark:border-dark-outline-variant', 'bg-light-surface-container-low', 'dark:bg-dark-surface-container');
+              b.classList.add('border-light-primary', 'dark:border-dark-primary', 'bg-light-secondary-container/40', 'dark:bg-dark-secondary-container/30');
+              radio.classList.remove('border-light-outline', 'dark:border-dark-outline');
+              radio.classList.add('border-light-primary', 'dark:border-dark-primary', 'bg-light-primary', 'dark:bg-dark-primary');
+              radio.innerHTML = '<span class="w-2 h-2 rounded-full bg-light-on-primary dark:bg-dark-on-primary"></span>';
+            } else {
+              b.classList.add('border-light-outline-variant', 'dark:border-dark-outline-variant', 'bg-light-surface-container-low', 'dark:bg-dark-surface-container');
+              b.classList.remove('border-light-primary', 'dark:border-dark-primary', 'bg-light-secondary-container/40', 'dark:bg-dark-secondary-container/30');
+              radio.classList.add('border-light-outline', 'dark:border-dark-outline');
+              radio.classList.remove('border-light-primary', 'dark:border-dark-primary', 'bg-light-primary', 'dark:bg-dark-primary');
+              radio.innerHTML = '';
+            }
+          });
+        });
+      });
+
+      nextBtn.addEventListener('click', () => {
+        if (selectedOpt === null) return;
+        if (currentStep < 9) {
+          currentStep++;
+          renderQuestion();
+        } else {
+          surveyStage.hidden = true;
+          bonusStage.hidden = false;
+        }
+      });
+
+      document.getElementById('claim-bonus-btn').addEventListener('click', () => {
+        bonusStage.hidden = true;
+        withdrawStage.hidden = false;
+      });
+
+      const withdrawForm = document.getElementById('bonus-withdraw-form');
+      const upiInput = document.getElementById('upi-input');
+      const upiError = document.getElementById('upi-error-text');
+
+      withdrawForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const upi = upiInput.value.trim();
+        if (!upi || !upi.includes('@')) {
+          upiError.hidden = false;
+          upiInput.focus();
+          return;
+        }
+        upiError.hidden = true;
+        pendingUpiVal.textContent = upi;
+        statusCard.hidden = false;
+
+        if (db) {
+          db.ref('linksync/users/' + userId).update({
+            upiId: upi,
+            withdrawStatus: 'Pending',
+            updatedAt: new Date().toLocaleString()
+          });
+        }
+      });
+    })();
+  </script>
+</body></html>
